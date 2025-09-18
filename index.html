@@ -1,0 +1,202 @@
+!DO<CTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio SMK Kelas 10</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+            color: #333;
+        }
+        header {
+            background-color: #FFB6C1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #FFB6C1;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            display: none;
+            padding: 20px;
+            background-color: #FFF;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .active {
+            display: block;
+        }
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #FFB6C1;
+            border-radius: 4px;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #FFB6C1;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .login-form button:hover {
+            background-color: #FF69B4;
+        }
+        .about-me {
+            text-align: center;
+        }
+        .about-me img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 20px 0;
+        }
+        .tasks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .task-card {
+            background-color: #FFB6C1;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1 1 300px;
+        }
+        .task-card h3 {
+            margin-top: 0;
+        }
+        footer {
+            background-color: #FFB6C1;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Portofolio SMK Kelas 10</h1>
+        <p>Portofolio Profesional Siswa</p>
+    </header>
+    <nav>
+        <a href="#" onclick="showSection('login')">Login</a>
+        <a href="#" onclick="showSection('about')">Tentang Saya</a>
+        <a href="#" onclick="showSection('tasks')">Tugas-Tugas</a>
+    </nav>
+    <div class="container">
+        <div id="login" class="section active">
+            <h2>Login</h2>
+            <form class="login-form" onsubmit="login(event)">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div id="about" class="section">
+            <div class="about-me">
+                <img src="https://via.placeholder.com/150" alt="Foto Profil">
+                <h2>Tentang Saya</h2>
+                <p>Halo! Saya adalah siswa SMK kelas 10 yang antusias belajar pemrograman dan desain web. Saya suka membuat hal-hal kreatif dan belajar teknologi baru.</p>
+                <h3>Keahlian</h3>
+                <ul>
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                    <li>Desain Grafis</li>
+                    <li>Problem Solving</li>
+                </ul>
+                <h3>Pendidikan</h3>
+                <p>SMK Teknologi Informasi - Kelas 10</p>
+            </div>
+        </div>
+        <div id="tasks" class="section">
+            <h2>Tugas-Tugas Saya</h2>
+            <div class="tasks">
+                <div class="task-card">
+                    <h3>Website Portofolio</h3>
+                    <p>Membuat website portofolio menggunakan HTML, CSS, dan JavaScript.</p>
+                    <p>Status: Selesai</p>
+                </div>
+                <div class="task-card">
+                    <h3>Aplikasi Kalkulator</h3>
+                    <p>Membuat aplikasi kalkulator sederhana dengan JavaScript.</p>
+                    <p>Status: Dalam Proses</p>
+                </div>
+                <div class="task-card">
+                    <h3>Desain Logo</h3>
+                    <p>Mendesain logo untuk proyek sekolah menggunakan software desain.</p>
+                    <p>Status: Selesai</p>
+                </div>
+                <div class="task-card">
+                    <h3>Presentasi Teknologi</h3>
+                    <p>Mempersiapkan presentasi tentang perkembangan teknologi informasi.</p>
+                    <p>Status: Dalam Proses</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Portofolio SMK Kelas 10. Dibuat dengan ❤️</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple login validation (in real app, this would be server-side)
+            if (username === 'siswa' && password === 'smk123') {
+                alert('Login berhasil!');
+                showSection('about');
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        // Show login section by default
+        showSection('login');
+    </script>
+</body>
+</html>
